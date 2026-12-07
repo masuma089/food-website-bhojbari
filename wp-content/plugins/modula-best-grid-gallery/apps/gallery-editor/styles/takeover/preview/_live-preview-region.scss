@@ -1,0 +1,217 @@
+@use "../../variables" as *;
+@use "../../../../editor-shell/styles/download-all-preview" as *;
+@use "../../../../editor-shell/styles/device-frame" as *;
+
+/* Desktop artboard max-width (style kit). Tablet/mobile modifiers override below. */
+.modula-takeover__preview-wrap:not(.modula-takeover__preview-wrap--tablet):not(.modula-takeover__preview-wrap--mobile) {
+	.modula-gallery-takeover__live-preview-body {
+		max-width: 960px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+		box-sizing: border-box;
+	}
+}
+
+/* Tablet/mobile: only the rendered gallery column shrinks — not app topbar or preview chrome */
+.modula-takeover__preview-wrap--tablet {
+	align-items: stretch;
+
+	.modula-gallery-takeover__live-preview-body {
+		max-width: 768px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+		box-sizing: border-box;
+	}
+
+	.modula-gallery-takeover__preview-loading {
+		max-width: 768px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+		box-sizing: border-box;
+	}
+
+	.modula-gallery-takeover__preview-error {
+		max-width: 768px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+.modula-takeover__preview-wrap--mobile {
+	align-items: stretch;
+
+	.modula-gallery-takeover__live-preview-body {
+		max-width: 390px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+		box-sizing: border-box;
+	}
+
+	.modula-gallery-takeover__preview-loading {
+		max-width: 390px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+		box-sizing: border-box;
+	}
+
+	.modula-gallery-takeover__preview-error {
+		max-width: 390px;
+		width: 100%;
+		margin-left: auto;
+		margin-right: auto;
+	}
+}
+
+.modula-gallery-takeover__preview-loading {
+	flex: 1;
+	min-height: 160px;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	gap: $mod-space-10;
+	padding: $mod-space-24 $mod-space-16;
+	background: var(--mod-se-preview-bg, #{$mod-takeover-surface-raised});
+	border: none;
+	border-bottom: 1px dashed var(--mod-se-preview-border-dashed, #{$mod-takeover-border-dashed});
+	border-radius: 0;
+	font-size: 13px;
+	color: var(--mod-se-preview-ink-muted, #{$mod-takeover-text-muted});
+	box-sizing: border-box;
+}
+
+.modula-gallery-takeover__preview-error {
+	flex: 1;
+	min-height: 120px;
+	align-self: stretch;
+}
+
+.modula-gallery-takeover__live-preview {
+	flex: 1;
+	min-height: 200px;
+	min-width: 0;
+	display: flex;
+	flex-direction: column;
+	padding: 0;
+	overflow: hidden;
+	background: var(--mod-se-preview-bg, #{$mod-takeover-surface-raised});
+	/* Docked panel: no floating card */
+	border: none;
+	border-radius: 0;
+	box-sizing: border-box;
+
+	&.modula-gallery {
+		opacity: 1;
+		visibility: visible;
+	}
+
+	@include download-all-preview;
+}
+
+.modula-gallery-takeover__live-preview-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1;
+	min-height: 0;
+	overflow: hidden;
+	gap: $mod-space-10;
+	padding: $mod-space-10 $mod-space-16;
+	box-sizing: border-box;
+	z-index: 1;
+
+	&--width-overflow {
+		/* Keep vertical clip; horizontal scroll lives on the gallery scroll region. */
+		overflow-x: hidden;
+		overflow-y: hidden;
+	}
+}
+
+.modula-gallery-takeover__live-preview-width-overflow-notice,
+.modula-gallery-takeover__move-to-caption-notice {
+	flex-shrink: 0;
+	margin: 0;
+}
+
+.modula-gallery-takeover__move-to-caption-button {
+	margin-top: $mod-space-8;
+}
+
+.modula-gallery-takeover__live-preview-body--hover-builder {
+	align-items: center;
+	justify-content: center;
+}
+
+/*
+ * Video layout empty shell has no `.modula-item` tiles; keep the takeover preview
+ * visible so the empty message is not hidden by gallery-shell FOUC rules.
+ */
+.modula-gallery-takeover__live-preview.modula-gallery-initialized:has(.modula-video--empty) {
+	opacity: 1;
+	visibility: visible;
+}
+
+/* Width from settings applies to the shell only; it is centered in the scroll column. */
+.modula-gallery-takeover__live-preview-gallery-shell {
+	margin-inline: auto;
+	width: 100%;
+	max-width: 100%;
+	box-sizing: border-box;
+	/*
+	 * Inset tiles inside the scroll content box so multi-select
+	 * outline (2px) + offset (2px) is not clipped by overflow:auto
+	 * (scrollports clip at the content edge; padding on the scroll
+	 * itself does not reserve paint room for outlines).
+	 */
+	padding: $mod-space-8;
+}
+
+/* Middle column: only this region scrolls; the width notice stays pinned */
+.modula-gallery-takeover__live-preview-gallery-scroll {
+	flex: 1;
+	min-height: 0;
+	overflow: auto;
+	box-sizing: border-box;
+	/*
+	 * A classic scrollbar takes width when it appears. Reserve it, so a gallery
+	 * that grows past the frame keeps its width: a Custom grid resize that made
+	 * the bar appear was cancelled by the width change.
+	 */
+	scrollbar-gutter: stable;
+
+	&--width-overflow {
+		overflow-x: auto;
+		overflow-y: auto;
+		overscroll-behavior-x: contain;
+
+		.modula-gallery-takeover__live-preview-gallery-shell {
+			max-width: none;
+			margin-inline: 0;
+		}
+	}
+}
+
+/*
+ * Tablet/mobile: no scrollbar beside the gallery. A gallery wider than the
+ * frame keeps it: there the bar is how a mouse scrolls sideways.
+ */
+@include device-scroller-without-scrollbar(".modula-gallery-takeover__live-preview-gallery-scroll:not(.modula-gallery-takeover__live-preview-gallery-scroll--width-overflow)");
+
+/* Story editor strip: tile box-shadows extend below the row — extra scroll foot room */
+.modula-gallery-takeover__live-preview-gallery-scroll:has(.modula-story--editor-preview) {
+	padding-bottom: $mod-space-32;
+}
+
+/*
+ * Custom grid: room below the last row so resize/drag handles are not flush against the scroll edge
+ * (reduces accidental page scroll + OS scroll chaining while resizing downward).
+ */
+.modula-gallery-takeover__live-preview-gallery-scroll:has(.modula-custom-grid--editor-pages) {
+	padding-bottom: min(42vh, 320px);
+	overscroll-behavior-y: contain;
+}

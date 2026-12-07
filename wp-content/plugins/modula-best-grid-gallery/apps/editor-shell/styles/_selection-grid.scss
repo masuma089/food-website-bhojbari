@@ -1,0 +1,109 @@
+// Selection mode grid (canvas "1 · Editor"): square checkbox thumbnails on
+// the stage (`SelectionGrid`). It replaces the editor's canvas body inside the
+// artboard, which sits outside the admin-ui scope, so the canvas values are
+// written out. The stage is the same dark in both appearances, on every device.
+@use "device-frame" as *;
+
+$mod-selection-grid-stage: #1c1b19;
+
+// The canvas body is a column that clips (overflow: hidden), so the grid
+// scrolls in this region, which fills the body's height.
+.modula-takeover__selection-grid-scroll {
+	flex: 1;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+}
+
+// Tablet/mobile: no scrollbar beside the grid, as beside the gallery.
+@include device-scroller-without-scrollbar(
+	".modula-takeover__selection-grid-scroll"
+);
+
+.modula-takeover__selection-grid {
+	--modula-selection-grid-gap-ring: #{$mod-selection-grid-stage};
+	--modula-selection-grid-focus: #f2f2ee;
+	display: grid;
+	grid-template-columns: repeat(4, minmax(0, 1fr));
+	gap: 16px;
+	box-sizing: border-box;
+	max-width: 1000px;
+	margin: 0 auto;
+	// The scroll region clips, and a thumb paints outside its box: the ticked
+	// ring 6px, the focus outline 10px (8px offset + 2px). The inset sits inside
+	// the scrolled content, so it keeps both whole on every edge, the last row
+	// included once scrolled to.
+	padding: 10px;
+}
+
+.modula-takeover__preview-wrap--tablet .modula-takeover__selection-grid {
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.modula-takeover__preview-wrap--mobile .modula-takeover__selection-grid {
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.modula-takeover__selection-thumb {
+	position: relative;
+	display: block;
+	box-sizing: border-box;
+	aspect-ratio: 1 / 1;
+	margin: 0;
+	padding: 0;
+	overflow: hidden;
+	border: none;
+	border-radius: 8px;
+	background: #2e2d2a;
+	cursor: pointer;
+	appearance: none;
+
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		object-fit: cover;
+	}
+
+	// The canvas selection colour, as on the selected tile and the Freeform frame.
+	&[aria-checked="true"] {
+		box-shadow:
+			0 0 0 3px var(--modula-selection-grid-gap-ring),
+			0 0 0 6px var(--mod-se-selection);
+	}
+
+	&:focus {
+		outline: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--modula-selection-grid-focus);
+		outline-offset: 8px;
+	}
+}
+
+.modula-takeover__selection-thumb-check {
+	position: absolute;
+	top: 10px;
+	left: 10px;
+	box-sizing: border-box;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 26px;
+	height: 26px;
+	border: 2px solid #fff;
+	border-radius: 13px;
+	background: rgba(255, 255, 255, 0.85);
+	color: transparent;
+
+	svg {
+		display: block;
+	}
+
+	[aria-checked="true"] > & {
+		border: none;
+		background: #1f1f1c;
+		color: #fff;
+	}
+}

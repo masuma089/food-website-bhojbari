@@ -1,0 +1,80 @@
+@use '../variables' as *;
+@use "../../../editor-shell/styles/device-frame" as *;
+
+$paper-preview-states: ".modula-takeover__live-preview-empty-state, .modula-gallery-takeover__live-preview-body--lightbox-preview";
+
+.modula-gallery-takeover__mount .modula-settings-editor__app {
+	display: flex;
+	flex-direction: column;
+	height: 100%;
+	min-height: 0;
+}
+
+.modula-gallery-takeover__mount .modula-settings-editor__status,
+.modula-gallery-takeover__mount .modula-settings-editor__shell-loading {
+	display: flex;
+	flex: 1;
+	flex-direction: row;
+	align-items: center;
+	justify-content: center;
+	gap: $mod-space-8;
+	margin: 0;
+	padding: $mod-space-24;
+	min-height: 0;
+	font-size: 14px;
+	line-height: 1.4;
+	color: var(--mod-se-status-muted, #{$mod-takeover-status-muted});
+}
+
+.modula-gallery-takeover__mount .modula-settings-editor__app>.modula-settings-editor__shell-loading {
+	min-height: min(320px, 50vh);
+}
+
+.modula-takeover__shell--redesign-topbar-only,
+.modula-takeover__shell--redesign-sidebar {
+	.modula-gallery-takeover__redesign-stage-fill {
+		flex: 1;
+		min-width: 0;
+		min-height: 0;
+	}
+
+	.modula-takeover__preview-wrap:not(.modula-takeover__preview-wrap--tablet):not(.modula-takeover__preview-wrap--mobile) {
+		.modula-gallery-takeover__live-preview {
+			background: transparent;
+		}
+
+		.modula-gallery-takeover__live-preview-body {
+			max-width: none;
+			width: 100%;
+			margin-left: 0;
+			margin-right: 0;
+			padding: 0;
+		}
+
+		// On the dark stage (the desktop artboard has no paper).
+		.modula-gallery-takeover__preview-loading {
+			background: transparent;
+			border-bottom-color: transparent;
+			color: var(--modula-takeover-stage-ink-muted, #{$mod-takeover-stage-ink-muted});
+		}
+	}
+
+	// Tablet and phone draw the gallery on the stage, as desktop does; the
+	// empty state and the Lightbox preview keep the light device frame they
+	// are styled for. (Custom grid editing is desktop only.)
+	@include device-canvas-on-stage(".modula-gallery-takeover__live-preview", $paper-preview-states);
+
+	:is(#{$device-preview-wraps}) {
+		.modula-gallery-takeover__live-preview:not(:has(#{$paper-preview-states})) {
+			background: transparent;
+
+			.modula-gallery-takeover__live-preview-body {
+				padding: 0;
+			}
+		}
+
+		.modula-gallery-takeover__live-preview:has(#{$paper-preview-states}) .modula-gallery-takeover__live-preview-body {
+			padding: $mod-space-18;
+		}
+	}
+}

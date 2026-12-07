@@ -1,0 +1,15 @@
+// Full-screen CPT takeover shell (preview critical eager; feature CSS lazy with JS chunks).
+@use 'metabox/filter-names';
+@use '../../editor-shell/styles/layout';
+@use 'takeover/shell';
+@use '../../editor-shell/styles/topbar';
+@use '../../editor-shell/styles/workspace';
+@use 'takeover/workspace-sidebar';
+@use '../../editor-shell/styles/sidebar';
+@use 'takeover/settings-panel';
+@use '../../editor-shell/styles/setting-search';
+@use '../../editor-shell/styles/settings-panel-chrome';
+@use '../../editor-shell/styles/item-edit-panel';
+@use 'takeover/gallery-item-edit-panel';
+@use 'takeover/preview-critical';
+@use '../../editor-shell/styles/desktop-only';

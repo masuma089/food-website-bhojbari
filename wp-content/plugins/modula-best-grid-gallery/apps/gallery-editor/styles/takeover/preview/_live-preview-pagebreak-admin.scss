@@ -1,0 +1,57 @@
+@use "../../variables" as *;
+@use "../../../../editor-shell/styles/preview-tile-admin" as *;
+
+/* Settings editor live preview: virtual pagination boundaries */
+.modula-gallery-takeover__live-preview {
+	.modula-editor-page-break {
+		display: flex;
+		align-items: center;
+		gap: $mod-space-12;
+		width: 100%;
+		margin: $mod-space-14 0;
+		box-sizing: border-box;
+	}
+
+	.modula-editor-page-break__line {
+		flex: 1;
+		height: 1px;
+		background: var(--mod-se-off);
+	}
+
+	// The style guide's uppercase label step: 11px, 600, 0.1em.
+	.modula-editor-page-break__text {
+		flex-shrink: 0;
+		font-size: 11px;
+		font-weight: 600;
+		letter-spacing: 0.1em;
+		text-transform: uppercase;
+		color: var(--mod-se-ink-3);
+	}
+
+	/*
+	 * Full-width pagination marker row: must beat .modula .modula-uniform-grid .modula-uniform-grid__cell
+	 * (aspect-ratio / fixed height), otherwise the cell is as tall as the grid width (1/1) or --modula-uniform-cell-h.
+	 */
+	&.modula .modula-uniform-grid .modula-uniform-grid__cell.modula-uniform-grid__cell--page-break,
+	&.modula .modula-fit-grid .modula-uniform-grid__cell.modula-uniform-grid__cell--page-break {
+		grid-column: 1 / -1;
+		aspect-ratio: unset;
+		height: auto;
+		min-height: 0;
+		max-height: none;
+		flex: 0 0 auto;
+		align-self: stretch;
+	}
+
+	&.modula .modula-uniform-grid.modula-uniform-grid--fixed-height .modula-uniform-grid__cell.modula-uniform-grid__cell--page-break,
+	&.modula .modula-fit-grid.modula-fit-grid--fixed-height .modula-uniform-grid__cell.modula-uniform-grid__cell--page-break {
+		height: auto;
+		aspect-ratio: unset;
+	}
+}
+
+/* Live preview: image hover — Edit / Replace / Delete (React) */
+.modula-gallery-takeover__live-preview-body {
+	// The tile chrome, shared with the Albums editor canvas.
+	@include preview-tile-admin;
+}

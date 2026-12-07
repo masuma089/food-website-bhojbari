@@ -1,0 +1,16 @@
+@use 'spacing' as *;
+@forward 'spacing';
+@use 'radii' as *;
+@forward 'radii';
+@use 'theme' as *;
+@forward 'theme';
+
+// Retired style-kit accent: the gallery editor uses admin-ui ink (ADR 0050).
+// Only the Pro Albums editor still reads these (its own `_app-accent-vars`
+// and preview partials); delete them when Albums moves to admin-ui tokens.
+$modula-takeover-accent: #2e4fe8 !default;
+$modula-takeover-accent-hover: #4563f0 !default;
+$modula-takeover-accent-soft: #edf0fe !default;
+$modula-takeover-accent-dark: #6b85ff !default;
+$modula-takeover-accent-ink-dark: #93a6ff !default;
+$modula-takeover-accent-soft-dark: #21243a !default;

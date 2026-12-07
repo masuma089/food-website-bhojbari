@@ -1,0 +1,17 @@
+// Settings rows when the user selects the dark appearance.
+.modula-settings-editor__app[data-appearance='dark'] {
+	color: var(--mod-se-metabox-ink);
+
+	.modula-settings-editor__section {
+		border-color: var(--mod-se-metabox-tab-border);
+		background: var(--mod-se-chrome-bg);
+	}
+
+	.modula-settings-editor__section-title {
+		color: var(--mod-se-metabox-ink);
+	}
+
+	.modula-settings-editor__field-label {
+		color: var(--mod-se-chrome-ink-secondary);
+	}
+}

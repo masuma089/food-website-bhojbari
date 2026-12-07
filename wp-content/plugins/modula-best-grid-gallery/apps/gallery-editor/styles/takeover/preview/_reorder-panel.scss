@@ -1,0 +1,27 @@
+@use "../../variables" as *;
+
+// Tools-column panel body (the hover builder). The Reorder dialog has its own
+// styles (editor-shell's `_reorder-dialog.scss`).
+.modula-gallery-takeover__reorder-panel {
+	display: flex;
+	flex-direction: column;
+	min-width: 0;
+	min-height: 0;
+	height: 100%;
+	overflow-x: hidden;
+}
+
+.modula-gallery-takeover__reorder-body {
+	flex: 1;
+	min-width: 0;
+	min-height: 0;
+	overflow-x: hidden;
+	overflow-y: auto;
+	padding: $mod-space-16 $mod-space-16;
+}
+
+/* Optional middle column: domain panels fill the shell's AuxiliaryPanel */
+.modula-takeover__aux-panel>.modula-gallery-takeover__reorder-panel {
+	flex: 1;
+	min-height: 0;
+}

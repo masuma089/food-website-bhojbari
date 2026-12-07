@@ -1,0 +1,433 @@
+@use '../variables' as *;
+
+// The gallery's own item edit cards (text, link, hover, AI, More settings).
+// The panel, its cards, the file card and the stacked field are the editor
+// shell's (`editor-shell/styles/_item-edit-panel.scss`), which
+// `takeover.scss` loads just before this file.
+
+// The AI action is the canvas's dashed full-width button.
+.modula-admin-ui .modula-gallery-item-edit-panel .modula-admin-button.is-secondary.modula-gallery-item-edit-panel__ai-button {
+	width: 100%;
+	border-style: dashed;
+}
+
+.modula-gallery-item-edit-panel__wide-button.modula-admin-button {
+	width: 100%;
+}
+
+// Help under content block fields (the image panel's help sits in ⓘ).
+.modula-gallery-item-edit-panel__field-help {
+	margin: 0;
+	color: var(--modula-admin-ink-muted);
+	font-size: var(--modula-admin-text-help);
+	line-height: 1.45;
+}
+
+// The ⓘ follows the label's text (ticket 20).
+.modula-gallery-item-edit-panel__field-label-with-tip {
+	display: inline-flex;
+	align-items: center;
+	gap: $mod-space-4;
+	min-width: 0;
+}
+
+// On click: label left, the canvas's compact two-option switch right at its
+// own width. Selectors carry the admin-ui root and panel classes to outrank
+// the takeover scope's segmented rules, which fill the row.
+.modula-gallery-item-edit-panel__link .modula-admin-row__main {
+	flex-wrap: nowrap;
+
+	.modula-admin-row__control {
+		flex: 0 0 auto;
+	}
+}
+
+.modula-admin-ui .modula-gallery-item-edit-panel .modula-admin-segmented.modula-gallery-item-edit-panel__click-mode {
+	display: inline-flex;
+	flex-wrap: nowrap;
+
+	.modula-admin-segmented__option {
+		padding: 0 $mod-space-8;
+	}
+}
+
+// Hover effect: label left, select right on one row (canvas). The row's
+// 200px label basis would push the select under it.
+.modula-gallery-item-edit-panel__hover .modula-admin-row__label {
+	flex-basis: auto;
+}
+
+// Advanced › CSS class: chips and the input in one field box (canvas), in
+// the monospace the canvas uses for class names.
+.modula-gallery-item-edit-panel__css-classes {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: $mod-space-6;
+	box-sizing: border-box;
+	min-height: 32px;
+	padding: 3px $mod-space-4;
+	border: 1px solid var(--modula-admin-border-field);
+	border-radius: var(--modula-admin-radius-sm);
+	background: var(--modula-admin-surface);
+
+	&:focus-within {
+		border-color: var(--modula-admin-ink);
+	}
+}
+
+.modula-gallery-item-edit-panel__css-class {
+	font-family: var(--modula-admin-font-mono);
+	font-size: var(--modula-admin-text-caption);
+}
+
+// wp-admin's forms.css styles every text input; this one sits bare in the box.
+.modula-gallery-item-edit-panel__css-class-input[type='text'] {
+	flex: 1 1 100px;
+	min-width: 100px;
+	height: 24px;
+	min-height: 0;
+	margin: 0;
+	padding: 0 $mod-space-6;
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+	color: var(--modula-admin-ink);
+	font-family: var(--modula-admin-font-mono);
+	font-size: var(--modula-admin-text-caption);
+
+	&:focus {
+		outline: none;
+		box-shadow: none;
+	}
+}
+
+// AI: the "all fields" button (drawn with the panel's buttons above) and its
+// notices.
+.modula-gallery-item-edit-panel__ai {
+	display: flex;
+	flex-direction: column;
+	gap: $mod-space-8;
+	padding: $mod-space-6 $mod-se-gut $mod-space-4;
+}
+
+.modula-gallery-item-edit-panel__ai-field-button.modula-admin-button {
+	// The style guide's smallest pressable size.
+	height: 28px;
+	min-height: 28px;
+	padding: 0 $mod-space-6;
+	font-size: var(--modula-admin-text-caption);
+}
+
+.modula-gallery-item-edit-panel__ai-label-end {
+	display: inline-flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: $mod-space-8;
+}
+
+.modula-gallery-item-edit-panel__ai-badge {
+	display: inline-flex;
+	align-items: center;
+	height: 20px;
+	padding: 0 $mod-space-8;
+	border-radius: var(--modula-admin-radius-pill);
+	background: var(--modula-admin-success-surface);
+	color: var(--modula-admin-success-ink);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1;
+	white-space: nowrap;
+}
+
+.modula-gallery-item-edit-panel__ai-notice {
+	margin: 0;
+	padding: $mod-space-10 $mod-space-12;
+	border-radius: var(--modula-admin-radius-sm);
+	font-size: var(--modula-admin-text-help);
+	line-height: 1.4;
+
+	&.is-success {
+		background: var(--modula-admin-success-surface);
+		color: var(--modula-admin-success-ink);
+	}
+
+	&.is-error {
+		background: var(--modula-admin-danger-surface);
+		color: var(--modula-admin-danger);
+	}
+}
+
+// Custom link address: a link-arrow icon before the field.
+.modula-gallery-item-edit-panel__link-address {
+	display: flex;
+	align-items: center;
+	gap: $mod-space-10;
+	padding: 0 $mod-se-gut $mod-space-10;
+
+	> :last-child {
+		flex: 1 1 auto;
+		min-width: 0;
+	}
+}
+
+.modula-gallery-item-edit-panel__link-icon {
+	display: flex;
+	color: var(--modula-admin-ink-muted);
+}
+
+.modula-gallery-item-edit-panel__watermark {
+	display: flex;
+	flex-direction: column;
+	gap: $mod-space-10;
+	padding: $mod-space-10 $mod-se-gut;
+}
+
+.modula-gallery-item-edit-panel__watermark-status {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: $mod-space-12;
+	margin: 0;
+	color: var(--modula-admin-ink);
+	font-size: var(--modula-admin-text-control);
+}
+
+.modula-gallery-item-edit-panel__watermark-state {
+	color: var(--modula-admin-ink-muted);
+}
+
+.modula-gallery-item-edit-panel__watermark-actions {
+	display: flex;
+	flex-direction: column;
+	gap: $mod-space-8;
+
+	.modula-settings-editor__watermark-action {
+		width: 100%;
+	}
+}
+
+.modula-gallery-item-edit-panel__gone {
+	margin: 0;
+	padding: $mod-space-16 ($mod-space-8 + $mod-se-gut);
+	color: var(--modula-admin-ink-muted);
+	font-size: var(--modula-admin-text-help);
+}
+
+// Content block: the background image picker sits with the card's fields.
+.modula-gallery-item-edit-panel .modula-content-block-edit__bg-image-card {
+	gap: $mod-space-8;
+	padding: $mod-space-10 $mod-se-gut;
+}
+
+// Caption: the classic editor (TinyMCE + Quicktags) framed as the canvas's
+// textarea: one field-bordered box with the scope's small corners, small
+// Visual | Code tabs and toolbar buttons drawn like the panel's prev/next
+// arrows, on admin-ui tokens in both appearances. The canvas draws a plain
+// textarea; see `CAPTION_TINYMCE_OPTIONS` for why it stays rich.
+// `!important` beats wp-admin's editor.css and TinyMCE's skin. Bulk edit's
+// caption cell uses the same skin.
+.modula-gallery-item-edit-panel,
+.modula-bulk-edit__caption {
+	.modula-image-metadata-modal__wp-caption-editor {
+		min-height: 84px;
+		box-sizing: border-box;
+		width: 100%;
+	}
+
+	.wp-editor-wrap {
+		box-sizing: border-box;
+		width: 100%;
+		border: 1px solid var(--modula-admin-border-field);
+		border-radius: var(--modula-admin-radius-sm);
+		overflow: hidden;
+		background: var(--modula-admin-surface);
+	}
+
+	.wp-editor-container,
+	.mce-tinymce,
+	.mce-container,
+	.mce-panel,
+	.mce-edit-area,
+	.mce-toolbar-grp {
+		border-color: var(--modula-admin-border) !important;
+		background: var(--modula-admin-surface) !important;
+		box-shadow: none !important;
+	}
+
+	.wp-editor-container {
+		border: 0 !important;
+	}
+
+	.mce-statusbar {
+		display: none !important;
+	}
+
+	/* Visual | Code tabs (enableCodeView): Code shows the stored HTML. */
+	.wp-editor-tools {
+		background: var(--modula-admin-surface);
+	}
+
+	.wp-editor-tabs {
+		float: none;
+		display: flex;
+		justify-content: flex-end;
+		gap: 0;
+		padding: 0 $mod-space-4;
+	}
+
+	.wp-switch-editor {
+		float: none !important;
+		height: auto !important;
+		margin: 0 !important;
+		padding: $mod-space-4 $mod-space-8 !important;
+		border: 0 !important;
+		border-radius: 0 !important;
+		background: transparent !important;
+		box-shadow: none !important;
+		color: var(--modula-admin-ink-muted) !important;
+		font-size: var(--modula-admin-text-caption);
+		line-height: 1.2;
+		cursor: pointer;
+
+		&:hover {
+			background: transparent !important;
+			color: var(--modula-admin-ink) !important;
+		}
+	}
+
+	.wp-editor-wrap.html-active .switch-html,
+	.wp-editor-wrap.tmce-active .switch-tmce {
+		color: var(--modula-admin-ink) !important;
+		font-weight: 600;
+	}
+
+	.quicktags-toolbar {
+		padding: $mod-space-4 $mod-space-6;
+		border-bottom: 1px solid var(--modula-admin-border) !important;
+		background: var(--modula-admin-surface) !important;
+
+		input.button,
+		.button,
+		.ed_button {
+			min-height: 24px;
+			border: 1px solid var(--modula-admin-border) !important;
+			border-radius: var(--modula-admin-radius-sm) !important;
+			background: var(--modula-admin-surface) !important;
+			box-shadow: none !important;
+			color: var(--modula-admin-ink) !important;
+			text-shadow: none !important;
+
+			&:hover {
+				background: var(--modula-admin-surface-hover-soft) !important;
+				color: var(--modula-admin-ink) !important;
+			}
+		}
+	}
+
+	.mce-toolbar-grp {
+		border-bottom: 1px solid var(--modula-admin-border) !important;
+	}
+
+	.mce-btn {
+		border-color: var(--modula-admin-border) !important;
+		border-radius: var(--modula-admin-radius-sm) !important;
+		background: transparent !important;
+
+		&:hover:not(.mce-disabled) {
+			background: var(--modula-admin-surface-hover-soft) !important;
+		}
+
+		&.mce-active {
+			background: var(--modula-admin-surface-hover) !important;
+		}
+
+		button,
+		.mce-ico {
+			color: var(--modula-admin-ink-soft) !important;
+		}
+	}
+
+	.mce-edit-area iframe {
+		min-height: 84px !important;
+		background: var(--modula-admin-surface) !important;
+		// The editor page is light; an iframe whose colour scheme differs
+		// from its page's paints an opaque white backdrop over the dark
+		// surface.
+		color-scheme: light;
+	}
+
+	// Code view's textarea (it does not always carry `.wp-editor-area`):
+	// inside the frame, without wp-admin's grey field border.
+	.wp-editor-container textarea {
+		min-height: 84px;
+		box-sizing: border-box;
+		width: 100% !important;
+		padding: $mod-space-8 $mod-space-12;
+		border: 0 !important;
+		background: var(--modula-admin-surface) !important;
+		color: var(--modula-admin-ink) !important;
+		caret-color: var(--modula-admin-ink);
+		font-family: var(--modula-admin-font-mono);
+		font-size: var(--modula-admin-text-caption);
+		line-height: 1.45;
+		resize: vertical;
+	}
+}
+
+// Image focus: a nested view of the item edit column. Its body is in
+// `preview/_focus-point-modal.scss`.
+.modula-gallery-item-focus-panel {
+	display: flex;
+	flex-direction: column;
+	min-height: 0;
+	height: 100%;
+}
+
+.modula-gallery-item-focus-panel__scroll {
+	flex: 1;
+	min-height: 0;
+}
+
+// A nested view's footer (Image focus, Sort & order, Reorder gallery): an
+// optional action first (Reset crop, Back), then Cancel or Close and the ink
+// primary at the end.
+.modula-gallery-item-edit-panel__footer {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: space-between;
+	gap: $mod-space-8;
+	padding: $mod-space-12 $mod-se-gut;
+	border-top: 1px solid var(--modula-admin-border);
+	flex-shrink: 0;
+	box-sizing: border-box;
+	width: 100%;
+	min-width: 0;
+
+	>.modula-admin-button {
+		flex: 0 0 auto;
+	}
+}
+
+.modula-gallery-item-edit-panel__footer-end {
+	display: flex;
+	flex-wrap: nowrap;
+	align-items: center;
+	justify-content: flex-end;
+	gap: $mod-space-8;
+	margin-left: auto;
+	min-width: 0;
+
+	>.modula-admin-button {
+		flex: 0 0 auto;
+		width: auto;
+	}
+}
+
+.modula-gallery-item-focus-panel__empty {
+	margin: $mod-space-16;
+	color: var(--modula-admin-ink-muted);
+	font-size: var(--modula-admin-text-help);
+}

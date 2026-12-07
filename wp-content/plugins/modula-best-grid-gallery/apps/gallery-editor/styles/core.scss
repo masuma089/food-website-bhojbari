@@ -1,0 +1,12 @@
+// Shared settings-editor styles.
+@use '../../editor-shell/styles/appearance-vars';
+// Settings fields render on admin-ui (ADR 0050).
+@use '../../admin-ui/styles' as admin-ui;
+@use 'hub-list-icons';
+@use 'metabox/error-boundary';
+@use 'metabox/field-rows';
+@use 'metabox/field-controls';
+@use 'metabox/composite-fields';
+@use 'metabox/sections';
+@use 'metabox/appearance-dark';
+@use 'shared/admin-ui-fields';

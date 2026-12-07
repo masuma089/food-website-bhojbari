@@ -1,0 +1,20 @@
+@use "../../variables" as *;
+
+// The gallery canvas body around the shared lightbox preview panel
+// (gallery-shared/lightbox/_lightbox-preview-panel.scss).
+.modula-gallery-takeover__live-preview-body--lightbox-preview {
+	position: relative;
+	flex: 1;
+	min-height: 320px;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	background: var(--mod-se-preview-bg, #{$mod-takeover-surface-raised});
+}
+
+// Desktop with the lightbox open: the body lets the dark stage show through a
+// lightbox background with alpha. The empty and gated notices keep the framed
+// body.
+.modula-takeover__preview-wrap:not(.modula-takeover__preview-wrap--tablet):not(.modula-takeover__preview-wrap--mobile) .modula-gallery-takeover__live-preview-body--lightbox-preview:has(.modula-gallery-takeover__lightbox-preview-wrap) {
+	background: transparent;
+}
